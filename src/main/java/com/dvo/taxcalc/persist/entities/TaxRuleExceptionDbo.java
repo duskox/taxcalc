@@ -5,18 +5,28 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
-public class TaxRuleException {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class TaxRuleExceptionDbo {
 
     @Id
     UUID id;
 
     @ManyToOne
     @JoinColumn(name = "tax_rule_id", nullable = false)
-    private TaxRule taxRule;
+    private TaxRuleDbo taxRuleDbo;
 
     @Column(name = "exception_vehicle_type", nullable = false)
     String exceptionVehicleType;

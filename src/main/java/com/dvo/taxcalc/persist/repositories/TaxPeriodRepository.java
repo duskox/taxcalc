@@ -1,9 +1,9 @@
 package com.dvo.taxcalc.persist.repositories;
 
-import com.dvo.taxcalc.persist.entities.TaxPeriod;
+import com.dvo.taxcalc.persist.entities.TaxPeriodDbo;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;
 
-public interface TaxPeriodRepository extends JpaRepository<UUID, TaxPeriod> {
+public interface TaxPeriodRepository extends JpaRepository<TaxPeriodDbo, UUID> {
 }
