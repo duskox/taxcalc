@@ -25,11 +25,10 @@ import java.util.UUID;
 public class VehicleEntranceDbo {
 
     @Id
-    private UUID id; // synthetic ID, since table had no PK defined
+    private UUID id;
 
-    @ManyToOne
-    @JoinColumn(name = "license_plate", nullable = false)
-    private VehicleDbo vehicleDbo;
+    @Column(name = "license_plate", nullable = false)
+    private String licensePlate;
 
     @ManyToOne
     @JoinColumn(name = "city_id", nullable = false)

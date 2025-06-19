@@ -1,6 +1,5 @@
 package com.dvo.taxcalc.api.config;
 
-import com.dvo.taxcalc.api.error.ApiWebExceptionHandler;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.boot.autoconfigure.web.WebProperties;

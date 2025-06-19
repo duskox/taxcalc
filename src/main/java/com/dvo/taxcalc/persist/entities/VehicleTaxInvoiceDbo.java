@@ -28,9 +28,8 @@ public class VehicleTaxInvoiceDbo {
     @Id
     private UUID id;
 
-    @ManyToOne
-    @JoinColumn(name = "vehicle_license_plate", nullable = false)
-    private VehicleDbo vehicleDbo;
+    @Column(name = "vehicle_license_plate", nullable = false)
+    private String vehicleLicensePlate;
 
     @ManyToOne
     @JoinColumn(name = "city_id", nullable = false)

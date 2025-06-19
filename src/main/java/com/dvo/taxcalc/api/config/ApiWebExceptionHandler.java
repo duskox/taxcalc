@@ -1,6 +1,7 @@
-package com.dvo.taxcalc.api.error;
+package com.dvo.taxcalc.api.config;
 
 import com.dvo.taxcalc.api.dtos.ErrorDto;
+import com.dvo.taxcalc.api.error.ApiException;
 import org.springframework.boot.autoconfigure.web.ErrorProperties;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.boot.autoconfigure.web.reactive.error.DefaultErrorWebExceptionHandler;
