@@ -7,7 +7,7 @@ CREATE TABLE tax_rules (
     id UUID PRIMARY KEY,
     city_id UUID NOT NULL,
     single_charge_minutes INTEGER NOT NULL,
-    tax_amount NUMERIC NOT NULL,
+    max_daily_tax_amount NUMERIC NOT NULL,
     tax_currency TEXT NOT NULL,
     FOREIGN KEY (city_id) REFERENCES cities(id)
 );
@@ -17,6 +17,7 @@ CREATE TABLE tax_periods (
     tax_rule_id UUID NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
+    price NUMERIC NOT NULL,
     FOREIGN KEY (tax_rule_id) REFERENCES tax_rules(id)
 );
 

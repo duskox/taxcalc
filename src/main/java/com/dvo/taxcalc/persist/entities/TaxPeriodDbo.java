@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -15,6 +16,7 @@ import java.time.LocalTime;
 import java.util.UUID;
 
 @Entity
+@Table(name = "tax_periods")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -34,4 +36,7 @@ public class TaxPeriodDbo {
 
     @Column(name = "end_time", nullable = false)
     LocalTime endTime;
+
+    @Column(name = "price", nullable = false)
+    Double price;
 }

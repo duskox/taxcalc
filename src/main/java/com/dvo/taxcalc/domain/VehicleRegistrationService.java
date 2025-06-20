@@ -3,6 +3,7 @@ package com.dvo.taxcalc.domain;
 import com.dvo.taxcalc.persist.repositories.VehicleEntranceRepository;
 import com.dvo.taxcalc.persist.repositories.VehicleTaxInvoiceRepository;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
 
@@ -19,10 +20,10 @@ public class VehicleRegistrationService {
         this.vehicleTaxInvoiceRepository = vehicleTaxInvoiceRepository;
     }
 
-    public void registerVehicleEntrance(String licensePlate,
-                                        LocalDateTime entryTime,
-                                        String city,
-                                        String vehicleType) {
-
+    public Mono<Void> registerVehicleEntrance(String licensePlate,
+                                              LocalDateTime entryTime,
+                                              String city,
+                                              String vehicleType) {
+        return Mono.empty();
     }
 }

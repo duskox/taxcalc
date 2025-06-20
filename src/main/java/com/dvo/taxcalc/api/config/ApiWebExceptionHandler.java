@@ -2,6 +2,7 @@ package com.dvo.taxcalc.api.config;
 
 import com.dvo.taxcalc.api.dtos.ErrorDto;
 import com.dvo.taxcalc.api.error.ApiException;
+import com.dvo.taxcalc.api.error.UnknownTaxRule;
 import org.springframework.boot.autoconfigure.web.ErrorProperties;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 import org.springframework.boot.autoconfigure.web.reactive.error.DefaultErrorWebExceptionHandler;
@@ -35,34 +36,16 @@ public class ApiWebExceptionHandler extends DefaultErrorWebExceptionHandler {
     protected Mono<ServerResponse> renderErrorResponse(ServerRequest request) {
         var error = getError(request);
 
-        return super.renderErrorResponse(request);
-    }
+        if (error instanceof UnknownTaxRule) {
+            return handleAsNotFound((ApiException) error);
+        }
 
-    private Mono<ServerResponse> handleAsBadRequest(ApiException ex) {
-        return ServerResponse
-                .status(HttpStatus.BAD_REQUEST)
-                .body(BodyInserters
-                        .fromValue(ErrorDto
-                                .builder()
-                                .failureReason(ex.getReason())
-                                .details(ex.getDetails())
-                                .build()));
+        return super.renderErrorResponse(request);
     }
 
     private Mono<ServerResponse> handleAsNotFound(ApiException exception) {
         return ServerResponse
                 .status(HttpStatus.NOT_FOUND)
-                .body(BodyInserters
-                        .fromValue(ErrorDto
-                                .builder()
-                                .failureReason(exception.getReason())
-                                .details(exception.getDetails())
-                                .build()));
-    }
-
-    private Mono<ServerResponse> handleAsConflictException(ApiException exception) {
-        return ServerResponse
-                .status(HttpStatus.CONFLICT)
                 .body(BodyInserters
                         .fromValue(ErrorDto
                                 .builder()
