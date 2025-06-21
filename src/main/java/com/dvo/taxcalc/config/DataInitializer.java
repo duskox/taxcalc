@@ -27,25 +27,21 @@ public class DataInitializer {
             TaxRuleExceptionRepository repository
     ) {
         return args -> {
-            CityDbo gothenburg = cityRepository.findByName("Gothenburg");
-            if (gothenburg == null) {
-                gothenburg = new CityDbo();
-                gothenburg.setId(UUID.fromString("00000000-0000-0000-0000-000000000010"));
-                gothenburg.setName("Gothenburg");
-                cityRepository.save(gothenburg);
-            }
+            var taxRule = TaxRuleDbo.builder()
+                    .id(UUID.fromString("00000000-0000-0000-0000-000000000001"))
+                    .singleChargeMinutes(60)
+                    .maxDailyTaxAmount(60.0)
+                    .taxCurrency("SEK")
+                    .build();
+            taxRuleRepository.save(taxRule);
 
-            TaxRuleDbo taxRule = taxRuleRepository.findByCity(gothenburg);
-            if (taxRule == null) {
-                taxRule = TaxRuleDbo.builder()
-                        .id(UUID.fromString("00000000-0000-0000-0000-000000000001"))
-                        .city(gothenburg)
-                        .singleChargeMinutes(60)
-                        .maxDailyTaxAmount(60.0)
-                        .taxCurrency("SEK")
-                        .build();
-                taxRuleRepository.save(taxRule);
-            }
+
+            var gothenburg = CityDbo.builder()
+                    .name("Gothenburg")
+                    .id(UUID.fromString("00000000-0000-0000-0000-000000000010"))
+                    .taxRuleDbo(taxRule)
+                    .build();
+            cityRepository.save(gothenburg);
 
             List<TaxPeriodDbo> periods = List.of(
                     TaxPeriodDbo.builder().id(UUID.randomUUID()).taxRuleDbo(taxRule).startTime(LocalTime.of(6, 0)).endTime(LocalTime.of(6, 29)).price(8.0).build(),

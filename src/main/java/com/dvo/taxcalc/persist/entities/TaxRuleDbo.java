@@ -2,8 +2,6 @@ package com.dvo.taxcalc.persist.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,10 +22,6 @@ public class TaxRuleDbo {
 
     @Id
     UUID id;
-
-    @ManyToOne
-    @JoinColumn(name = "city_id", nullable = false)
-    CityDbo city;
 
     Integer singleChargeMinutes;
 

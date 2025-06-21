@@ -1,15 +1,15 @@
-CREATE TABLE cities (
-    id UUID PRIMARY KEY,
-    name TEXT NOT NULL
-);
-
 CREATE TABLE tax_rules (
     id UUID PRIMARY KEY,
-    city_id UUID NOT NULL,
     single_charge_minutes INTEGER NOT NULL,
     max_daily_tax_amount NUMERIC NOT NULL,
-    tax_currency TEXT NOT NULL,
-    FOREIGN KEY (city_id) REFERENCES cities(id)
+    tax_currency TEXT NOT NULL
+);
+
+CREATE TABLE cities (
+    id UUID PRIMARY KEY,
+    name TEXT NOT NULL,
+    tax_rule_id UUID NOT NULL,
+    FOREIGN KEY  (tax_rule_id) REFERENCES tax_rules(id)
 );
 
 CREATE TABLE tax_periods (
@@ -29,6 +29,6 @@ CREATE TABLE tax_rule_exceptions (
     UNIQUE (tax_rule_id, exception_vehicle_type)
 );
 
-CREATE INDEX idx_tax_rules_city_id ON tax_rules(city_id);
+CREATE INDEX idx_cities_tax_rule_id ON cities(tax_rule_id);
 CREATE INDEX idx_tax_periods_tax_rule_id ON tax_periods(tax_rule_id);
 CREATE INDEX idx_tax_rule_exceptions_tax_rule_id ON tax_rule_exceptions(tax_rule_id);
