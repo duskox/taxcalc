@@ -1,0 +1,123 @@
+{
+	"info": {
+		"_postman_id": "5b28711e-6cef-4413-869c-783d40ac2829",
+		"name": "Taxcalc",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "82126"
+	},
+	"item": [
+		{
+			"name": "Get tax rule exemptions",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/config/exempted-vehicle-types?taxRuleId=00000000-0000-0000-0000-000000000001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"config",
+						"exempted-vehicle-types"
+					],
+					"query": [
+						{
+							"key": "taxRuleId",
+							"value": "00000000-0000-0000-0000-000000000001"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get tax rule details",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/config/tax-rule?taxRuleId=00000000-0000-0000-0000-000000000001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"config",
+						"tax-rule"
+					],
+					"query": [
+						{
+							"key": "taxRuleId",
+							"value": "00000000-0000-0000-0000-000000000001"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List vehicle entrances",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/vehicles/entrances",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"vehicles",
+						"entrances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create vehicle entry",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"licensePlate\": \"{{licensePlate}}\",\n  \"vehicleType\": \"{{vehicleType}}\",\n  \"cityName\": \"{{cityName}}\",\n  \"entryTime\": \"{{entryTime}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/vehicles/entrance",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"vehicles",
+						"entrance"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
