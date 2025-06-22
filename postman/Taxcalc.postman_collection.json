@@ -105,7 +105,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/vehicles/entrance",
+					"raw": "http://localhost:8080/vehicles/entrances",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -113,7 +113,36 @@
 					"port": "8080",
 					"path": [
 						"vehicles",
-						"entrance"
+						"entrances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Calculate charges per city",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/charges/cities?cityName=Gothenburg",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"charges",
+						"cities"
+					],
+					"query": [
+						{
+							"key": "cityName",
+							"value": "Gothenburg"
+						}
 					]
 				}
 			},
