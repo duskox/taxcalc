@@ -8,16 +8,16 @@ import java.time.LocalDateTime;
 @Service
 public class DateService {
 
-    public static LocalDate CHRISTMAS_DAY = LocalDate.of(2013, 12, 25);
-    public static LocalDate NEW_YEARS_DAY = LocalDate.of(2013, 1, 1);
-    public static LocalDate LABOR_DAY = LocalDate.of(2013, 5, 1);
+    public static LocalDateTime CHRISTMAS_DAY = LocalDate.of(2013, 12, 25).atStartOfDay();
+    public static LocalDateTime NEW_YEARS_DAY = LocalDate.of(2013, 1, 1).atStartOfDay();
+    public static LocalDateTime LABOR_DAY = LocalDate.of(2013, 5, 1).atStartOfDay();
 
-    public boolean isWeekend(LocalDate date) {
+    public boolean isWeekend(LocalDateTime date) {
         var dayOfWeek = date.getDayOfWeek();
         return dayOfWeek == java.time.DayOfWeek.SATURDAY || dayOfWeek == java.time.DayOfWeek.SUNDAY;
     }
 
-    public boolean isPublicHoliday(LocalDate date) {
+    public boolean isPublicHoliday(LocalDateTime date) {
         if (date.equals(CHRISTMAS_DAY) ||
                 date.equals(NEW_YEARS_DAY) ||
                 date.equals(LABOR_DAY)) {
@@ -27,7 +27,7 @@ public class DateService {
         return false;
     }
 
-    public boolean isDayBeforePublicHoliday(LocalDate date) {
+    public boolean isDayBeforePublicHoliday(LocalDateTime date) {
         if (date.equals(CHRISTMAS_DAY.minusDays(1)) ||
                 date.equals(NEW_YEARS_DAY.minusDays(1)) ||
                 date.equals(LABOR_DAY.minusDays(1))) {

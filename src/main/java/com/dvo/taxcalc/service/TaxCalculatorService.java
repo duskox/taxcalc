@@ -53,7 +53,11 @@ public class TaxCalculatorService {
                                 return accumulator;
                             }
 
-                            if (dateService.isTollFreeDate(dateTime)) {
+                            if (dateService.isTollFreeDate(dateTime) ||
+                                    dateService.isPublicHoliday(dateTime) ||
+                                    dateService.isDayBeforePublicHoliday(dateTime) ||
+                                    dateService.isWeekend(dateTime)
+                            ) {
                                 return accumulator;
                             }
 

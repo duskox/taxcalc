@@ -22,9 +22,9 @@ class DateServiceTest {
     @Test
     void givenValidDates_whenCheckingIfWeekend_returnCorrectResults() {
         // given
-        var monday = LocalDateTime.of(2023, 10, 16, 10, 0).toLocalDate();
-        var sunday = LocalDateTime.of(2023, 10, 15, 10, 0).toLocalDate();
-        var saturday = LocalDateTime.of(2023, 10, 14, 10, 0).toLocalDate();
+        var monday = LocalDateTime.of(2023, 10, 16, 10, 0);
+        var sunday = LocalDateTime.of(2023, 10, 15, 10, 0);
+        var saturday = LocalDateTime.of(2023, 10, 14, 10, 0);
 
         // when & then
         assertTrue(dateService.isWeekend(sunday));
@@ -41,7 +41,7 @@ class DateServiceTest {
 
     @Test
     void givenNonHolidayDate_whenCheckingIsPublicHoliday_returnFalse() {
-        var randomDate = LocalDate.of(2013, 6, 15);
+        var randomDate = LocalDate.of(2013, 6, 15).atStartOfDay();
         assertFalse(dateService.isPublicHoliday(randomDate));
     }
 
@@ -55,7 +55,7 @@ class DateServiceTest {
 
     @Test
     void givenNotDayBeforePublicHoliday_whenCheckingIsDayBeforePublicHoliday_returnFalse() {
-        var randomDate = LocalDate.of(2013, 6, 14);
+        var randomDate = LocalDate.of(2013, 6, 14).atStartOfDay();
         assertFalse(dateService.isDayBeforePublicHoliday(randomDate));
     }
 
