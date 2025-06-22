@@ -45,7 +45,9 @@ public class TaxCalculatorService {
 
         return taxDetails
                 .flatMap(taxRule -> allEntrances
-                        .reduce(new HashMap<String, Map<LocalDateTime, Pair<Double, String>>>(), (accumulator, vehicleEntry) -> processEntry(accumulator, vehicleEntry, taxRule))
+                        .reduce(new HashMap<String, Map<LocalDateTime, Pair<Double, String>>>(),
+                                (accumulator, vehicleEntry) ->
+                                        processEntry(accumulator, vehicleEntry, taxRule))
                         .map(vehicleToTimestamps -> sumAndLimitDailyTaxAmounts(vehicleToTimestamps, taxRule))
                 );
     }
