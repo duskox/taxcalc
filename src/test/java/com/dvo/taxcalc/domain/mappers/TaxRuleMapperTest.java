@@ -3,6 +3,8 @@ package com.dvo.taxcalc.domain.mappers;
 import com.dvo.taxcalc.api.dtos.TaxRuleDto;
 import com.dvo.taxcalc.domain.entities.TaxPeriod;
 import com.dvo.taxcalc.domain.entities.TaxRule;
+import com.dvo.taxcalc.mappers.TaxPeriodMapper;
+import com.dvo.taxcalc.mappers.TaxRuleMapper;
 import com.dvo.taxcalc.persist.entities.TaxRuleDbo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,11 +1,11 @@
-package com.dvo.taxcalc.domain;
+package com.dvo.taxcalc.service;
 
 import com.dvo.taxcalc.api.error.UnknownCity;
 import com.dvo.taxcalc.api.error.UnknownTaxRule;
 import com.dvo.taxcalc.domain.entities.City;
 import com.dvo.taxcalc.domain.entities.TaxPeriod;
 import com.dvo.taxcalc.domain.entities.TaxRule;
-import com.dvo.taxcalc.domain.mappers.MapperComponent;
+import com.dvo.taxcalc.mappers.MapperComponent;
 import com.dvo.taxcalc.persist.entities.TaxRuleExceptionDbo;
 import com.dvo.taxcalc.persist.repositories.CityRepository;
 import com.dvo.taxcalc.persist.repositories.TaxPeriodRepository;
@@ -47,6 +47,12 @@ public class TaxRuleService {
         this.mappers = mapperComponent;
     }
 
+    public Mono<UUID> findTaxRuleIdByCityName(String cityName) {
+        return Mono.fromCallable(() -> cityRepository.findByName(cityName))
+                .map(cityDbo -> cityDbo.getTaxRuleDbo().getId())
+                .switchIfEmpty(Mono.error(new UnknownTaxRule(Map.of("cityName", cityName))));
+    }
+
     public Mono<Set<String>> findTaxExemptions(String taxRuleId) {
 
         var taxId = validateTaxRuleId(taxRuleId);
@@ -59,6 +65,11 @@ public class TaxRuleService {
                 .collect(Collectors.toSet());
     }
 
+    public Mono<TaxRule> getTaxDetailsByCityName(String cityName) {
+        return findTaxRuleIdByCityName(cityName)
+                .flatMap(uuid -> getTaxDetails(uuid.toString()));
+    }
+
     public Mono<TaxRule> getTaxDetails(String taxRuleId) {
         var taxId = validateTaxRuleId(taxRuleId);
         if (!taxRuleRepository.existsById(taxId)) {
@@ -67,7 +78,7 @@ public class TaxRuleService {
 
         var cityMono = Mono.fromCallable(() -> cityRepository.findByTaxRuleDboId(taxId)
                 .map(mappers.getCityMapper()::dboToDomain)
-                .orElseThrow(() -> new UnknownCity(Map.of("taxRuleId", taxRuleId))));
+                .orElseThrow(() -> new UnknownTaxRule(Map.of("taxRuleId", taxRuleId))));
 
         var periods = Mono.fromCallable(() ->
                 taxPeriodRepository.findByTaxRuleDboId(taxId)

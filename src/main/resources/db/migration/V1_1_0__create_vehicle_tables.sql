@@ -4,12 +4,12 @@ CREATE TABLE vehicles (
 );
 
 CREATE TABLE vehicle_entrances (
+    id UUID PRIMARY KEY,
     license_plate TEXT NOT NULL,
     city_id UUID NOT NULL,
     entrance_time TIMESTAMP NOT NULL,
     vehicle_type TEXT NOT NULL,
-    FOREIGN KEY (city_id) REFERENCES cities(id),
-    FOREIGN KEY (license_plate) REFERENCES vehicles(license_plate)
+    FOREIGN KEY (city_id) REFERENCES cities(id)
 );
 
 CREATE TABLE vehicle_tax_invoices (

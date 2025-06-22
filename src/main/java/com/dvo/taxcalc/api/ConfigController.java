@@ -2,8 +2,8 @@ package com.dvo.taxcalc.api;
 
 import com.dvo.taxcalc.api.dtos.ExemptVehicleTypeDto;
 import com.dvo.taxcalc.api.dtos.TaxRuleDto;
-import com.dvo.taxcalc.domain.TaxRuleService;
-import com.dvo.taxcalc.domain.mappers.MapperComponent;
+import com.dvo.taxcalc.service.TaxRuleService;
+import com.dvo.taxcalc.mappers.MapperComponent;
 import com.dvo.taxcalc.persist.repositories.CityRepository;
 import com.dvo.taxcalc.persist.repositories.TaxPeriodRepository;
 import com.dvo.taxcalc.persist.repositories.TaxRuleRepository;

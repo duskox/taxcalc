@@ -6,7 +6,7 @@ public class UnknownCity extends ApiException {
 
     private final static String REASON = "Unknown city for tax rule";
 
-    public UnknownCity(Map<String, String> details) {
-        super(REASON, details);
+    public UnknownCity(String cityName) {
+        super(REASON, Map.of("cityName", cityName));
     }
 }

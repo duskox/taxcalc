@@ -1,4 +1,4 @@
-package com.dvo.taxcalc.domain.mappers;
+package com.dvo.taxcalc.mappers;
 
 import com.dvo.taxcalc.api.dtos.TaxPeriodDto;
 import com.dvo.taxcalc.domain.entities.TaxPeriod;
