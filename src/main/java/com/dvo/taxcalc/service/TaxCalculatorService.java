@@ -14,6 +14,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -62,27 +63,37 @@ public class TaxCalculatorService {
         return vehicleToTimestamps
                 .entrySet()
                 .stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, entry -> {
-                            Map<LocalDateTime, Pair<Double, String>> perTime = entry.getValue();
-
-                            return perTime
-                                    .entrySet()
-                                    .stream()
-                                    .collect(Collectors.groupingBy(
-                                            e -> e.getKey().toLocalDate(),
-                                            Collectors.collectingAndThen(
-                                                    Collectors.toList(),
-                                                    list -> {
-                                                        double sum = list.stream()
-                                                                .mapToDouble(ev -> ev.getValue().getFirst())
-                                                                .sum();
-                                                        String currency = list.getFirst().getValue().getSecond();
-                                                        return Pair.of(Math.min(sum, dailyMax), currency);
-                                                    }
-                                            )
-                                    ));
-                        }
+                .collect(Collectors.toMap(Map.Entry::getKey, entry ->
+                        groupByDayAndSumEntries(entry.getValue(), dailyMax)
                 ));
+    }
+
+    private Map<LocalDate, Pair<Double, String>> groupByDayAndSumEntries(
+            Map<LocalDateTime, Pair<Double, String>> perTime,
+            double dailyMax
+    ) {
+        return perTime
+                .entrySet()
+                .stream()
+                .collect(Collectors.groupingBy(
+                        e -> e.getKey().toLocalDate(),
+                        Collectors.collectingAndThen(
+                                Collectors.toList(),
+                                list -> assembleTotalAmountCurrencyPair(list, dailyMax)
+                        )
+                ));
+    }
+
+    private Pair<Double, String> assembleTotalAmountCurrencyPair(
+            List<Map.Entry<LocalDateTime, Pair<Double, String>>> list,
+            double dailyMax
+    ) {
+        var sum = list
+                .stream()
+                .mapToDouble(entryValue -> entryValue.getValue().getFirst())
+                .sum();
+        String currency = list.getFirst().getValue().getSecond();
+        return Pair.of(Math.min(sum, dailyMax), currency);
     }
 
     private HashMap<String, Map<LocalDateTime, Pair<Double, String>>> processEntry(
